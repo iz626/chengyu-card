@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicegui/nicegui/main/tauri/schema.json",
+  "productName": "成语卡片",
+  "version": "1.0.0",
+  "identifier": "com.chengyu.card",
+  "build": {
+    "frontendDist": "../src",
+    "beforeDevCommand": "",
+    "beforeBuildCommand": ""
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "成语卡片",
+        "label": "main",
+        "width": 400,
+        "height": 560,
+        "resizable": true,
+        "center": true,
+        "decorations": true,
+        "alwaysOnTop": false
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "resources": [
+      "../data/*.json"
+    ]
+  }
+}

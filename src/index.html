@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成语卡片</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── 顶栏 ─── -->
+  <header id="topbar">
+    <div class="tabs">
+      <button class="tab active" data-mode="browse">📖 浏览</button>
+      <button class="tab" data-mode="card">🃏 卡片</button>
+      <button class="tab" data-mode="quiz">🧪 测试</button>
+    </div>
+    <div class="stats-mini" id="statsMini" title="今日学习统计">
+      <span id="todayCount">0</span>/<span id="totalCount">0</span>
+    </div>
+    <button class="tab" data-mode="settings" id="settingsBtn" title="设置">⚙️</button>
+  </header>
+
+  <!-- ─── 浏览模式 ─── -->
+  <main id="viewBrowse" class="view active">
+    <div class="group-bar">
+      <select id="dataTypeSelect">
+        <option value="idiom">高频成语</option>
+        <option value="word">高频实词</option>
+      </select>
+      <select id="groupSelect"></select>
+    </div>
+    <div class="entry-list" id="entryList"></div>
+  </main>
+
+  <!-- ─── 卡片模式 ─── -->
+  <main id="viewCard" class="view">
+    <div class="card-controls-top">
+      <select id="cardGroupSelect"></select>
+      <span class="card-counter" id="cardCounter">1/10</span>
+    </div>
+    <div class="card-scene" id="cardScene">
+      <div class="card" id="card">
+        <div class="card-face card-front">
+          <div class="card-word" id="cardWord"></div>
+          <div class="card-hint">点击翻转</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-definition" id="cardDefinition"></div>
+          <div class="card-example" id="cardExample"></div>
+          <div class="card-sentiment" id="cardSentiment"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-controls-bottom">
+      <button class="btn btn-nav" id="cardPrev">← 上一个</button>
+      <button class="btn btn-action" id="cardMark">✅ 已掌握</button>
+      <button class="btn btn-nav" id="cardNext">下一个 →</button>
+    </div>
+  </main>
+
+  <!-- ─── 测试模式 ─── -->
+  <main id="viewQuiz" class="view">
+    <div class="quiz-header">
+      <span class="quiz-word" id="quizWord"></span>
+      <span class="quiz-progress" id="quizProgress"></span>
+    </div>
+    <div class="quiz-question" id="quizQuestion">选择正确的释义：</div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-result" id="quizResult"></div>
+    <div class="quiz-analysis" id="quizAnalysis"></div>
+    <div class="quiz-controls">
+      <button class="btn btn-nav" id="quizSkip">跳过 →</button>
+      <button class="btn btn-action" id="quizNext" style="display:none">下一题 →</button>
+    </div>
+  </main>
+
+  <!-- ─── 详情弹窗 ─── -->
+  <div class="modal" id="detailModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">×</button>
+      <h3 id="modalWord"></h3>
+      <p class="modal-definition" id="modalDefinition"></p>
+      <div class="modal-examples" id="modalExamples"></div>
+      <div class="modal-sentiment" id="modalSentiment"></div>
+    </div>
+  </div>
+
+  <!-- ─── 关闭确认弹窗 ─── -->
+  <div class="modal" id="closeModal">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-content modal-sm">
+      <h3>关闭程序</h3>
+      <p class="modal-hint">你想退出程序还是最小化到托盘？</p>
+      <div class="modal-actions">
+        <button class="btn btn-nav" id="closeMinimize">最小化到托盘</button>
+        <button class="btn btn-danger" id="closeQuit">退出程序</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 设置页面 ─── -->
+  <main id="viewSettings" class="view">
+    <div class="settings-page">
+      <h3 class="settings-title">设置</h3>
+
+      <div class="settings-group">
+        <label class="settings-label">主题色</label>
+        <div class="theme-picker" id="themePicker">
+          <button class="theme-dot" data-theme="red" style="--dot-color:#b5302a" title="中国红"></button>
+          <button class="theme-dot" data-theme="blue" style="--dot-color:#2563eb" title="青花蓝"></button>
+          <button class="theme-dot" data-theme="green" style="--dot-color:#16a34a" title="竹绿"></button>
+          <button class="theme-dot" data-theme="purple" style="--dot-color:#7c3aed" title="紫"></button>
+          <button class="theme-dot" data-theme="orange" style="--dot-color:#ea580c" title="橙"></button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">显示模式</label>
+        <div class="fontsize-picker" id="modePicker">
+          <button class="fs-btn" data-mode="light">☀️ 日间</button>
+          <button class="fs-btn" data-mode="dark">🌙 夜间</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">字体大小</label>
+        <div class="fontsize-picker" id="fontsizePicker">
+          <button class="fs-btn" data-fs="small">小</button>
+          <button class="fs-btn" data-fs="medium">中</button>
+          <button class="fs-btn" data-fs="large">大</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">关闭窗口时</label>
+        <div class="fontsize-picker" id="closePicker">
+          <button class="fs-btn" data-action="ask">每次询问</button>
+          <button class="fs-btn" data-action="minimize">最小化</button>
+          <button class="fs-btn" data-action="quit">退出</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">窗口置顶</label>
+        <label class="toggle">
+          <input type="checkbox" id="alwaysOnTop">
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">始终在最前面</span>
+        </label>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# ─── 依赖 ───
+node_modules/
+
+# ─── Rust / Tauri 编译产物（2GB+，绝不能提交） ───
+src-tauri/target/
+src-tauri/gen/
+src-tauri/gen/schemas/
+
+# ─── 本地工具 / 配置 ───
+.codegraph/
+.claude/
+
+# ─── 系统 / 编辑器 ───
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# ─── 桌面分发副本（如误放到项目里） ───
+/成语卡片_*

@@ -1,0 +1,18 @@
+{
+  "name": "chengyu-card",
+  "version": "1.0.0",
+  "description": "Chinese idiom flashcard desktop widget",
+  "type": "module",
+  "scripts": {
+    "parse": "node scripts/parse-docx.js",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "preview": "npx http-server -p 3456 --cors -c-1"
+  },
+  "dependencies": {
+    "mammoth": "^1.12.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4"
+  }
+}
